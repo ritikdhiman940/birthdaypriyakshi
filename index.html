@@ -50,6 +50,44 @@
       100% { background-position: 0% 50%; }
     }
 
+    /* LOCKED STATE: Only show the countdown hero until 1 Jan 2027 00:00:00 */
+    #birthdayContent {
+      transition: opacity 0.8s ease;
+    }
+
+    body.locked #birthdayContent {
+      display: none;
+    }
+
+    body.locked .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 2.5rem;
+    }
+
+    body.locked header {
+      margin-top: 150px;
+      margin-bottom: 0;
+    }
+
+    .lock-note {
+      display: none;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed rgba(139, 92, 246, 0.45);
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    body.locked .lock-note {
+      display: inline-block;
+    }
+
     /* Soft-focus Artist Moodboard Background made from her artwork */
     .art-bg {
       position: fixed;
@@ -673,7 +711,7 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
   <!-- Soft-focus Moodboard Background using her own art -->
   <div class="art-bg" aria-hidden="true">
     <img src="art5.jpeg" alt="" />
@@ -697,7 +735,7 @@
   <div class="fx" id="fx" aria-hidden="true"></div>
 
   <div class="container">
-    <!-- 1. Hero Section -->
+    <!-- 1. Hero / Countdown Section -->
     <header>
       <div class="hero-top">
         <button class="balloon" type="button" aria-label="Pop the balloon"><svg viewBox="0 0 60 126" aria-hidden="true"><path d="M30 72 q-9 14 0 27 t0 27" fill="none" stroke="#4a3b52" stroke-opacity=".45" stroke-width="1.6" /><path d="M30 66 l-6 9 h12 z" fill="currentColor" /><ellipse cx="30" cy="35" rx="27" ry="33" fill="currentColor" /><ellipse cx="20" cy="22" rx="5" ry="9" fill="#fff" opacity=".6" transform="rotate(24 20 22)" /></svg></button>
@@ -717,8 +755,8 @@
         <span id="greeting">Happy Birthday,</span><br />
         <span class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Priyakshi</span>!
       </h1>
-      <p class="subtitle">
-        Considering all of our conversations happen through a screen, a digital birthday card seemed rather appropriate. Anyway, I hope you have a genuinely wonderful birthday and a year that gives you plenty to be happy about.
+      <p class="subtitle" id="heroSubtitle">
+        No peeking early! The rest of your birthday surprise unlocks right at midnight on January 1st ✨
       </p>
 
       <div class="countdown" id="countdown">
@@ -732,101 +770,106 @@
         <button class="btn" onclick="celebrate()">🎉 Celebrate Now</button>
         <button class="btn btn-secondary" id="chimeBtn" onclick="toggleChime()">🔊 Chime: Off</button>
       </div>
+
+      <div class="lock-note">🔒 Everything else unlocks automatically at 12:00 AM on 1st Jan</div>
     </header>
 
-    <!-- 2. Flip Cards -->
-    <section>
-      <h2 class="section-title">A Few Honest Things</h2>
-      <p class="section-desc">Tap each card to flip it over</p>
-      <div class="cards-grid">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="icon">📹</div><h3>Good Video Calls</h3></div>
-            <div class="flip-back">Our calls always make the day feel a little lighter, and somehow the time just disappears once we start talking.</div>
+    <!-- LOCKED CONTENT: Hidden until Jan 1, 2027 00:00:00 -->
+    <div id="birthdayContent">
+      <!-- 2. Flip Cards -->
+      <section>
+        <h2 class="section-title">A Few Honest Things</h2>
+        <p class="section-desc">Tap each card to flip it over</p>
+        <div class="cards-grid">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><div class="icon">📹</div><h3>Good Video Calls</h3></div>
+              <div class="flip-back">Our calls always make the day feel a little lighter, and somehow the time just disappears once we start talking.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><div class="icon">✨</div><h3>Easy Energy</h3></div>
+              <div class="flip-back">You don't meet many people you can just talk to naturally through a screen, and with you it never feels forced.</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><div class="icon">🎨</div><h3>Crazy Talent</h3></div>
+              <div class="flip-back">From charcoal portraits to vibrant canvases, the stuff you create is genuinely impressive—never stop making art.</div>
+            </div>
           </div>
         </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="icon">✨</div><h3>Easy Energy</h3></div>
-            <div class="flip-back">You don't meet many people you can just talk to naturally through a screen, and with you it never feels forced.</div>
+      </section>
+
+      <!-- 3. Mini Art Gallery -->
+      <section>
+        <h2 class="section-title">The Artist Behind the Screen</h2>
+        <p class="section-desc">A few of my favorites you've shared — tap any piece to view it up close</p>
+        <div class="art-gallery">
+          <div class="art-frame" onclick="openLightbox('art5.jpeg')"><img src="art5.jpeg" alt="Painting of Krishna and calf" /><span>Pure serenity</span></div>
+          <div class="art-frame" onclick="openLightbox('art6.jpeg')"><img src="art6.jpeg" alt="Charcoal sketch of Krishna with flute" /><span>Unreal shading</span></div>
+          <div class="art-frame" onclick="openLightbox('art9.jpeg')"><img src="art9.jpeg" alt="Chrome portrait painting" /><span>So creative</span></div>
+          <div class="art-frame" onclick="openLightbox('art10.jpeg')"><img src="art10.jpeg" alt="Charcoal eye sketch" /><span>Every detail hits</span></div>
+          <div class="art-frame" onclick="openLightbox('art1.jpeg')"><img src="art1.jpeg" alt="Charcoal portrait of a man" /><span>Clean portrait work</span></div>
+          <div class="art-frame" onclick="openLightbox('art7.jpeg')"><img src="art7.jpeg" alt="Watermelon slices illustration" /><span>Color pencil magic</span></div>
+          <div class="art-frame" onclick="openLightbox('art8.jpeg')"><img src="art8.jpeg" alt="Anatomical heart illustration" /><span>Super intricate</span></div>
+          <div class="art-frame" onclick="openLightbox('art4.jpeg')"><img src="art4.jpeg" alt="Collage of paintings" /><span>All that range</span></div>
+        </div>
+      </section>
+
+      <!-- 4. Our Virtual Vibe Board -->
+      <section>
+        <h2 class="section-title">Our Virtual Vibe Board</h2>
+        <p class="section-desc">A few things that sum up our friendship</p>
+        <div class="vibe-grid">
+          <div class="vibe-card"><div class="vibe-emoji">🌙</div><h3>Midnight Chats</h3><p>talking about literally everything until way too late</p></div>
+          <div class="vibe-card"><div class="vibe-emoji">😂</div><h3>Random Laughs</h3><p>the kind that make the whole call worth it</p></div>
+          <div class="vibe-card"><div class="vibe-emoji">🥂</div><h3>2027 Wishlist</h3><p>more good calls, great art, and maybe meeting irl someday</p></div>
+        </div>
+      </section>
+
+      <!-- 5. Interactive Birthday Cake -->
+      <section class="cake-section">
+        <h2 class="section-title">Make a Birthday Wish</h2>
+        <p class="section-desc" id="wishText">Since I can't pass you a real cake over video call, tap each candle to blow it out!</p>
+        <div class="cake" id="cake">
+          <div class="candles">
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
           </div>
+          <div class="tier tier-top"></div>
+          <div class="tier tier-bottom"></div>
+          <svg class="cake-face" viewBox="0 0 84 34" aria-hidden="true">
+            <g class="open-eyes" fill="#4a3b52"><circle cx="22" cy="12" r="5" /><circle cx="62" cy="12" r="5" /><circle cx="24" cy="10" r="1.7" fill="#fff" /><circle cx="64" cy="10" r="1.7" fill="#fff" /></g>
+            <path class="happy-eyes" d="M16 14 q6 -8 12 0 M56 14 q6 -8 12 0" fill="none" stroke="#4a3b52" stroke-width="3" stroke-linecap="round" />
+            <ellipse cx="11" cy="22" rx="6" ry="3.5" fill="#fff" opacity=".5" /><ellipse cx="73" cy="22" rx="6" ry="3.5" fill="#fff" opacity=".5" />
+            <path d="M36 18 q6 9 12 0" fill="none" stroke="#4a3b52" stroke-width="3" stroke-linecap="round" />
+          </svg>
         </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front"><div class="icon">🎨</div><h3>Crazy Talent</h3></div>
-            <div class="flip-back">From charcoal portraits to vibrant canvases, the stuff you create is genuinely impressive—never stop making art.</div>
-          </div>
+        <button class="btn" onclick="relightCandles()" style="font-size: 0.85rem; padding: 0.65rem 1.35rem;">Relight Candles</button>
+      </section>
+
+      <!-- 6. A Little Note for You -->
+      <section class="letter-box">
+        <h2 class="section-title">A Little Note for You</h2>
+        <p class="section-desc">Open when you're ready</p>
+        <button class="envelope-btn" id="envelopeBtn" aria-expanded="false" aria-controls="letterContent" onclick="toggleLetter()">💌 Open Birthday Note</button>
+        <div class="letter-content" id="letterContent">
+          <p>Hey Priyakshi,</p>
+          <p>Happy Birthday and Happy New Year! It's kind of wild how our random video calls have turned you into a really good friend I'm genuinely glad to have around.</p>
+          <p>Also, seeing the art you create never gets old—you're genuinely talented, and the whole background of this page is basically a tribute to that.</p>
+          <p>I hope 2027 treats you kindly—with plenty of peace, good laughs, fun plans, and things that actually make you happy. Whenever you're free, let's hop on a call to celebrate a bit properly.</p>
+          <p>Hope you have a really nice birthday today.</p>
+          <div class="signature">— Ritik</div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3. Mini Art Gallery -->
-    <section>
-      <h2 class="section-title">The Artist Behind the Screen</h2>
-      <p class="section-desc">A few of my favorites you've shared — tap any piece to view it up close</p>
-      <div class="art-gallery">
-        <div class="art-frame" onclick="openLightbox('art5.jpeg')"><img src="art5.jpeg" alt="Painting of Krishna and calf" /><span>Pure serenity</span></div>
-        <div class="art-frame" onclick="openLightbox('art6.jpeg')"><img src="art6.jpeg" alt="Charcoal sketch of Krishna with flute" /><span>Unreal shading</span></div>
-        <div class="art-frame" onclick="openLightbox('art9.jpeg')"><img src="art9.jpeg" alt="Chrome portrait painting" /><span>So creative</span></div>
-        <div class="art-frame" onclick="openLightbox('art10.jpeg')"><img src="art10.jpeg" alt="Charcoal eye sketch" /><span>Every detail hits</span></div>
-        <div class="art-frame" onclick="openLightbox('art1.jpeg')"><img src="art1.jpeg" alt="Charcoal portrait of a man" /><span>Clean portrait work</span></div>
-        <div class="art-frame" onclick="openLightbox('art7.jpeg')"><img src="art7.jpeg" alt="Watermelon slices illustration" /><span>Color pencil magic</span></div>
-        <div class="art-frame" onclick="openLightbox('art8.jpeg')"><img src="art8.jpeg" alt="Anatomical heart illustration" /><span>Super intricate</span></div>
-        <div class="art-frame" onclick="openLightbox('art4.jpeg')"><img src="art4.jpeg" alt="Collage of paintings" /><span>All that range</span></div>
-      </div>
-    </section>
-
-    <!-- 4. Our Virtual Vibe Board -->
-    <section>
-      <h2 class="section-title">Our Virtual Vibe Board</h2>
-      <p class="section-desc">A few things that sum up our friendship</p>
-      <div class="vibe-grid">
-        <div class="vibe-card"><div class="vibe-emoji">🌙</div><h3>Midnight Chats</h3><p>talking about literally everything until way too late</p></div>
-        <div class="vibe-card"><div class="vibe-emoji">😂</div><h3>Random Laughs</h3><p>the kind that make the whole call worth it</p></div>
-        <div class="vibe-card"><div class="vibe-emoji">🥂</div><h3>2027 Wishlist</h3><p>more good calls, great art, and maybe meeting irl someday</p></div>
-      </div>
-    </section>
-
-    <!-- 5. Interactive Birthday Cake -->
-    <section class="cake-section">
-      <h2 class="section-title">Make a Birthday Wish</h2>
-      <p class="section-desc" id="wishText">Since I can't pass you a real cake over video call, tap each candle to blow it out!</p>
-      <div class="cake" id="cake">
-        <div class="candles">
-          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
-          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
-          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
-        </div>
-        <div class="tier tier-top"></div>
-        <div class="tier tier-bottom"></div>
-        <svg class="cake-face" viewBox="0 0 84 34" aria-hidden="true">
-          <g class="open-eyes" fill="#4a3b52"><circle cx="22" cy="12" r="5" /><circle cx="62" cy="12" r="5" /><circle cx="24" cy="10" r="1.7" fill="#fff" /><circle cx="64" cy="10" r="1.7" fill="#fff" /></g>
-          <path class="happy-eyes" d="M16 14 q6 -8 12 0 M56 14 q6 -8 12 0" fill="none" stroke="#4a3b52" stroke-width="3" stroke-linecap="round" />
-          <ellipse cx="11" cy="22" rx="6" ry="3.5" fill="#fff" opacity=".5" /><ellipse cx="73" cy="22" rx="6" ry="3.5" fill="#fff" opacity=".5" />
-          <path d="M36 18 q6 9 12 0" fill="none" stroke="#4a3b52" stroke-width="3" stroke-linecap="round" />
-        </svg>
-      </div>
-      <button class="btn" onclick="relightCandles()" style="font-size: 0.85rem; padding: 0.65rem 1.35rem;">Relight Candles</button>
-    </section>
-
-    <!-- 6. A Little Note for You -->
-    <section class="letter-box">
-      <h2 class="section-title">A Little Note for You</h2>
-      <p class="section-desc">Open when you're ready</p>
-      <button class="envelope-btn" id="envelopeBtn" aria-expanded="false" aria-controls="letterContent" onclick="toggleLetter()">💌 Open Birthday Note</button>
-      <div class="letter-content" id="letterContent">
-        <p>Hey Priyakshi,</p>
-        <p>Happy Birthday and Happy New Year! It's kind of wild how our random video calls have turned you into a really good friend I'm genuinely glad to have around.</p>
-        <p>Also, seeing the art you create never gets old—you're genuinely talented, and the whole background of this page is basically a tribute to that.</p>
-        <p>I hope 2027 treats you kindly—with plenty of peace, good laughs, fun plans, and things that actually make you happy. Whenever you're free, let's hop on a call to celebrate a bit properly.</p>
-        <p>Hope you have a really nice birthday today.</p>
-        <div class="signature">— Ritik</div>
-      </div>
-    </section>
-
-    <footer>
-      Made with good vibes for Priyakshi ✨
-    </footer>
+      <footer>
+        Made with good vibes for Priyakshi ✨
+      </footer>
+    </div>
   </div>
 
   <!-- Lightbox Overlay -->
@@ -884,7 +927,7 @@
     }
 
     function hop(el, height = 26) {
-      if (calm) return;
+      if (calm || !el) return;
       el.animate(
         [
           { transform: 'scale(1, 1)' },
@@ -909,8 +952,16 @@
       sparklesContainer.appendChild(el);
     }
 
+    // Unlocks right after 11:59:59 PM on Dec 31, 2026 (i.e., Jan 1, 2027 00:00:00)
     const targetDate = new Date('January 1, 2027 00:00:00').getTime();
     let birthdayStarted = false;
+
+    function unlockBirthdayPage() {
+      document.body.classList.remove('locked');
+      document.getElementById('countdown').classList.add('party');
+      document.getElementById('heroSubtitle').textContent =
+        'Considering all of our conversations happen through a screen, a digital birthday card seemed rather appropriate. Anyway, I hope you have a genuinely wonderful birthday and a year that gives you plenty to be happy about.';
+    }
 
     function setDigits(id, value) {
       const el = document.getElementById(id);
@@ -931,10 +982,11 @@
       setDigits('hours', Math.floor((diff / (1000 * 60 * 60)) % 24));
       setDigits('minutes', Math.floor((diff / (1000 * 60)) % 60));
       setDigits('seconds', Math.floor((diff / 1000) % 60));
-      if (diff === 0 && !birthdayStarted && !document.hidden) {
+
+      if (diff === 0 && !birthdayStarted) {
         birthdayStarted = true;
-        document.getElementById('countdown').classList.add('party');
-        setTimeout(birthdayShow, 1400);
+        unlockBirthdayPage();
+        if (!document.hidden) setTimeout(birthdayShow, 600);
       }
     }
     setInterval(updateCountdown, 1000);
@@ -947,7 +999,7 @@
         shootConfetti({ particleCount: 45, angle: 120, spread: 60, origin: { x: 1, y: 0.75 } });
       }, 220);
       hop(catBody, 18);
-      hop(cake, 22);
+      if (!document.body.classList.contains('locked')) hop(cake, 22);
       document.querySelectorAll('.letter').forEach((letter, i) => {
         if (calm) return;
         letter.animate([{ transform: 'none' }, { transform: 'translateY(-0.4em) rotate(-10deg)' }, { transform: 'none' }], { duration: 480, delay: i * 40, easing: 'ease-in-out' });
@@ -1103,8 +1155,6 @@
         observer.observe(el);
       });
     }
-
-    if (!birthdayStarted) setTimeout(celebrate, 1500);
   </script>
 </body>
 </html>
